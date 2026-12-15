@@ -8,7 +8,7 @@ I'm relatively new to Godot, so I haven't encountered that many different use ca
 ## Installation
 The installation is very simple. You can just clone this repo directly into your Project's `res://addons/` directory; SendToEmacs expects to be in that directory. Then, in *"Project -> Project Settings -> Plugins"*, enable SendToEmacs.
 
-For a *(much)* better integration, there's a lot you can do with just Emacs as well:
+For a *(much)* better integration, there's a lot you can do before even installing this plugin:
 - installing the `gdscript-mode` package:
 ```elisp
 ;; with use-package:
