@@ -13,7 +13,7 @@ func _enter_tree() -> void:
 	fs_context_menu = FilesystemEmacsContextMenu.new(_on_open_in_emacs)
 	add_context_menu_plugin(EditorContextMenuPlugin.CONTEXT_SLOT_FILESYSTEM, fs_context_menu)
 
-	print("[Emacs Plugin] Loaded successfully.")
+	print("[SendToEmacs] Loaded successfully.")
 
 func _exit_tree() -> void:
 	if scene_context_menu:
@@ -22,7 +22,7 @@ func _exit_tree() -> void:
 		remove_context_menu_plugin(fs_context_menu)
 
 func _on_send_node(nodes: Array) -> void:
-	print("[Emacs Plugin] Triggered! Nodes count: ", nodes.size())
+	print("[SendToEmacs] Triggered! Nodes count: ", nodes.size())
 	if nodes.is_empty():
 		return
 
@@ -55,19 +55,19 @@ func _on_send_node(nodes: Array) -> void:
 	var elisp := "(with-current-buffer (car (buffer-list)) (insert (or (gui-get-selection 'CLIPBOARD) \"\")))"
 	var out := []
 	var err := OS.execute("emacsclient", ["-e", elisp], out, true)
-	print("[Emacs Plugin] emacsclient exit=", err, " out=", out)
+	print("[SendToEmacs] emacsclient exit=", err, " out=", out)
 
 func _on_open_in_emacs(paths: PackedStringArray) -> void:
 	if paths.is_empty():
 		return
 
-	var args: PackedStringArray = ["-n"]
+	var args: PackedStringArray = ["-n", "-r"]
 	for res_path in paths:
 		args.append(ProjectSettings.globalize_path(res_path))
 
 	var out := []
 	var err := OS.execute("emacsclient", args, out, true)
-	print("[Emacs Plugin] open args=", args, " exit=", err, " out=", out)
+	print("[SendToEmacs] open args=", args, " exit=", err, " out=", out)
 
 class SceneEmacsContextMenu extends EditorContextMenuPlugin:
 	var _cb: Callable
