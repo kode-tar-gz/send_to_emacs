@@ -6,7 +6,7 @@ SendToEmacs is a small Godot plugin that aims to make the workflow of Godot + Em
 I'm relatively new to Godot, so I haven't encountered that many different use cases yet, thus the lack of features. However, as I keep working with the engine and my experience in it grows, I'll keep expanding this plugin with features until I feel like the workflow is unified. So feel free to make feature requests / suggestions!
 
 ## Installation
-The installation is very simple. You can just clone this repo directly into your Project's `res://addons/` directory; SendToEmacs expects to be in that directory. Then, in *
+The installation is very simple. You can just clone this repo directly into your Project's `res://addons/` directory; SendToEmacs expects to be in that directory. Then, in *"Project -> Project Settings -> Plugins"*, enable SendToEmacs.
 
 For a *(much)* better integration, there's a lot you can do with just Emacs as well:
 - installing the `gdscript-mode` package:
@@ -19,5 +19,7 @@ For a *(much)* better integration, there's a lot you can do with just Emacs as w
   In *"Editor -> Editor Settings -> Text Editor -> External"*, set *"Exec Path"* to `emacsclient`, *"Exec Flags"* to `-n -r -a "emacs" {file}`, and check *"Use External Editor"*. Make sure you have the emacs daemon / server running before using this. You can do so either through activating it as a service with your init system, or if you use `startx` like me, simply adding `emacs --daemon` in your `.xinitrc` does the trick as well.
 
 
+
 **DISCLAIMER:** This plugin is made with some AI assistance.
+
 SVG icons taken from [simple-icons](https://github.com/simple-icons/simple-icons).
